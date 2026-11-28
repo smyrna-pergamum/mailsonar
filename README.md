@@ -2,6 +2,8 @@
 
 **Detect threats beneath the surface.** · 🇹🇷 [Türkçe README](README.tr.md)
 
+🌐 **Website:** [smyrna-pergamum.github.io/mailsonar](https://smyrna-pergamum.github.io/mailsonar/) (source in [`website/`](website), deployed by `.github/workflows/pages.yml`)
+
 [![Release](https://img.shields.io/github/v/release/smyrna-pergamum/mailsonar)](https://github.com/smyrna-pergamum/mailsonar/releases/latest)
 ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-blue)
 ![UI](https://img.shields.io/badge/UI-EN%20%7C%20DE%20%7C%20TR-informational)
@@ -171,6 +173,7 @@ src-tauri/skills/       Built-in HELM skills (Markdown)
 samples/demo/           Synthetic BEC case (dataset/generators/demo_scenario.py)
 dataset/                Labelled multi-source dataset, generators and ground truth
 docs/screenshots/       README screenshots
+website/                Project website (static, EN/TR, GitHub Pages)
 tests/                  Node and Python tests, preview fixtures
 ```
 

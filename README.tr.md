@@ -2,6 +2,8 @@
 
 **Yüzeyin altındaki tehditleri bulun.** · 🇬🇧 [English README](README.md)
 
+🌐 **Web sitesi:** [smyrna-pergamum.github.io/mailsonar](https://smyrna-pergamum.github.io/mailsonar/) (kaynak [`website/`](website), `.github/workflows/pages.yml` ile yayınlanır)
+
 [![Release](https://img.shields.io/github/v/release/smyrna-pergamum/mailsonar)](https://github.com/smyrna-pergamum/mailsonar/releases/latest)
 ![Platformlar](https://img.shields.io/badge/platformlar-Windows%20%7C%20Linux%20%7C%20macOS-blue)
 ![Arayüz](https://img.shields.io/badge/aray%C3%BCz-TR%20%7C%20EN%20%7C%20DE-informational)
@@ -219,6 +221,7 @@ src-tauri/skills/       Yerleşik HELM skill'leri (Markdown)
 samples/demo/           Sentetik BEC vakası (dataset/generators/demo_scenario.py)
 dataset/                Etiketli çok kaynaklı veri seti, üreticiler ve doğruluk verisi
 docs/screenshots/       README ekran görüntüleri
+website/                Proje web sitesi (statik, EN/TR, GitHub Pages)
 tests/                  Node ve Python testleri, önizleme verileri
 ```
 
