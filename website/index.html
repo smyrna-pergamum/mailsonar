@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MailSonar — local-first e-mail forensics and incident response</title>
+<meta name="description" content="MailSonar is a local-first e-mail forensics and incident-response workbench. Investigate phishing, BEC and account takeover from mail-gateway, identity, mailbox-audit, MTA and message evidence, with an evidence-citing AI agent that runs on local models.">
+<meta name="theme-color" content="#080d17">
+<meta property="og:title" content="MailSonar — detect threats beneath the surface">
+<meta property="og:description" content="Local-first e-mail forensics and incident response. Rust + Tauri 2. Windows, Linux, macOS.">
+<meta property="og:image" content="images/start.jpg">
+<link rel="icon" href="images/mailsonar-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="MailSonar home"><img src="images/mailsonar-mark.svg" alt="">mailsonar</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#product" data-i18n="nav.product">Product</a>
+      <a href="#depth" data-i18n="nav.depth">Sonar</a>
+      <a href="#screens" data-i18n="nav.screens">Screens</a>
+      <a href="#download" data-i18n="nav.download">Download</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="https://github.com/smyrna-pergamum/mailsonar#readme" data-i18n="nav.docs">Docs</a>
+    </nav>
+    <div class="bar-end">
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Sonar sound" title="Sonar sound">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18 6.8a7.5 7.5 0 0 1 0 10.4"/><path class="x" d="m16 10 4 4m0-4-4 4"/></svg>
+      </button>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+      </div>
+      <a class="pill solid" href="#download" data-i18n="bar.download">Download v1.3</a>
+      <a class="pill ghost-gh" href="https://github.com/smyrna-pergamum/mailsonar">GitHub</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><span></span><b class="sr-only" data-i18n="menu">Menu</b></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i></div>
+  <svg class="sonar" viewBox="0 0 1200 1200" aria-hidden="true">
+    <g fill="none" stroke="rgba(214,213,212,.32)" stroke-width="1">
+      <circle cx="600" cy="600" r="560"/>
+      <ellipse cx="600" cy="600" rx="560" ry="190" stroke-dasharray="3 7"/>
+      <ellipse cx="600" cy="600" rx="560" ry="380"/>
+      <ellipse cx="600" cy="600" rx="190" ry="560" stroke-dasharray="3 7"/>
+      <ellipse cx="600" cy="600" rx="380" ry="560"/>
+    </g>
+    <g fill="none" stroke="rgba(214,213,212,.22)" stroke-width="1">
+      <ellipse cx="600" cy="600" rx="560" ry="300" transform="rotate(32 600 600)" stroke-dasharray="2 9"/>
+      <ellipse cx="600" cy="600" rx="560" ry="300" transform="rotate(-32 600 600)"/>
+      <circle cx="600" cy="600" r="420" stroke-dasharray="1 6"/>
+    </g>
+  </svg>
+  <div class="shimmer" aria-hidden="true"></div>
+  <div class="pings" id="pings" aria-hidden="true"></div>
+
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <p class="kicker" data-i18n="hero.kicker">MailSonar · v1.3.0 · local-first</p>
+      <h1 data-i18n="hero.title">Detect threats beneath the surface.</h1>
+      <p class="lead" data-i18n="hero.lead">An e-mail forensics and incident-response workbench that runs on your own machine. Parsing, detection and correlation work <b>without AI</b>; the HELM agent adds answers that cite the evidence.</p>
+      <div class="cta-row">
+        <a class="pill solid lg" href="#download" data-i18n="hero.cta1">Download for free <span class="arr">→</span></a>
+        <a class="pill lg" href="https://github.com/smyrna-pergamum/mailsonar" data-i18n="hero.cta2">View the source</a>
+      </div>
+      <p class="meta" data-i18n="hero.meta">MIT · Rust + Tauri 2 · Windows · Linux · macOS · UI in EN / DE / TR</p>
+    </div>
+
+    <div class="stage rv" role="group" aria-label="Example: a question and the HELM agent's cited answer on the synthetic BEC case">
+      <div class="req">
+        <div class="req-head">
+          <span class="t" data-i18n="stage.input">Your evidence</span>
+          <div role="tablist" aria-label="Example input" id="reqTabs">
+            <button class="tab" role="tab" id="tab-skill" aria-selected="true" aria-controls="reqCode" data-src="skill">HELM skill</button>
+            <button class="tab" role="tab" id="tab-eml" aria-selected="false" aria-controls="reqCode" data-src="eml" tabindex="-1">EML headers</button>
+            <button class="tab" role="tab" id="tab-cli" aria-selected="false" aria-controls="reqCode" data-src="cli" tabindex="-1">Build</button>
+          </div>
+          <button class="copy" type="button" id="copyBtn" aria-label="Copy example"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg></button>
+        </div>
+        <pre class="code" id="reqCode" role="tabpanel" aria-labelledby="tab-skill" tabindex="0"></pre>
+      </div>
+
+      <article class="answer" aria-live="polite">
+        <div class="answer-head"><span class="dot"></span><span data-i18n="stage.answer">HELM answer</span><span class="chip" data-i18n="stage.synthetic">synthetic case</span></div>
+        <p id="answerText"></p>
+        <div class="sources">
+          <span class="chip">04-phishing.eml</span><span class="chip">02-entra-signins.jsonl</span><span class="chip">03-mailbox-audit.json</span><span class="chip">+3</span>
+        </div>
+        <div class="answer-foot"><span data-i18n="stage.foot">4 citations · 6 evidence files · COR-004</span><span data-i18n="stage.demo">demo · nothing is sent</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCT ============ -->
+<div class="wrap"><hr class="rule"></div>
+<section class="product" id="product" aria-labelledby="helm-h">
+  <div class="wrap product-grid">
+    <nav class="subnav" id="subnav" aria-label="Product sections">
+      <a href="#helm" data-i18n="sub.helm">HELM agent</a>
+      <a href="#email" data-i18n="sub.email">E-mail analysis</a>
+      <a href="#correlation" data-i18n="sub.corr">Correlation</a>
+      <a href="#large" data-i18n="sub.large">Large investigations</a>
+      <a href="#local-ai" data-i18n="sub.ai">Local AI</a>
+    </nav>
+
+    <div>
+      <div id="helm" class="spy">
+        <div class="intro rv">
+          <div>
+            <h2 id="helm-h"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8 8a5 5 0 0 0 0 8M16 8a5 5 0 0 1 0 8"/></svg><strong data-i18n="helm.name">HELM agent</strong><span data-i18n="helm.title">: plans, loads a playbook, runs read-only tools and cites every claim.</span></h2>
+            <a class="pill solid" href="https://github.com/smyrna-pergamum/mailsonar#helm-agent-and-skills" data-i18n="helm.cta">How HELM works</a>
+          </div>
+          <ul class="checks">
+            <li data-i18n="helm.c1">10 built-in Markdown skills, from phishing triage to the incident report.</li>
+            <li data-i18n="helm.c2">Read-only tools: search, aggregate, trace e-mail, timeline, graph, IOC matches.</li>
+            <li data-i18n="helm.c3">Evidence IDs in every answer; report drafts need your approval.</li>
+            <li data-i18n="helm.c4">Write your own skills or import <code>.md</code> files; start a message with <code>/skill-name</code>.</li>
+            <li data-i18n="helm.c5">Native function calling, or a text tool protocol for models without it.</li>
+          </ul>
+        </div>
+        <div class="box rv">
+          <div class="flow" id="flow">
+            <svg viewBox="0 0 880 300" role="img" aria-labelledby="flowT">
+              <title id="flowT">Question flows into HELM, which uses skills, tools and the model, runs a traced plan and returns a cited answer</title>
+              <path class="wire" d="M120 150H262"/><path class="wire" d="M338 150H440"/>
+              <path class="wire" d="M300 112 250 70"/><path class="wire" d="M300 112 350 70"/><path class="wire" d="M300 188V232"/>
+              <path class="wire" d="M640 150H700"/>
+              <path class="pulse" d="M120 150H262"/><path class="pulse" d="M338 150H440" style="animation-delay:.5s"/><path class="pulse" d="M640 150H700" style="animation-delay:2.6s"/>
+              <g class="node"><text x="56" y="155" data-i18n="flow.q">Question</text></g>
+              <g class="node"><path d="M243 58l7-8 7 8-7 8z"/><text x="250" y="40" text-anchor="middle" data-i18n="flow.skills">Skills</text></g>
+              <g class="node"><path d="M343 50h14v16h-14z"/><text x="350" y="40" text-anchor="middle" data-i18n="flow.tools">Tools</text></g>
+              <g class="node"><circle cx="300" cy="246" r="8" stroke="rgba(219,222,227,.4)" fill="none"/><text x="300" y="276" text-anchor="middle" data-i18n="flow.model">Model</text></g>
+              <g class="node main"><path d="M290 140a14 14 0 0 0 0 20M310 140a14 14 0 0 1 0 20M285 134a22 22 0 0 0 0 32M315 134a22 22 0 0 1 0 32"/><circle cx="300" cy="150" r="3" fill="#26f5d2"/><text x="300" y="186" text-anchor="middle">HELM</text></g>
+              <g class="trace" id="trace">
+                <text x="452" y="108">update_plan · 4 steps</text>
+                <text x="452" y="136">load_skill · bec-fraud</text>
+                <text x="452" y="164">search_events · "payment"</text>
+                <text x="452" y="192">trace_email · Received chain</text>
+              </g>
+              <g class="out"><rect x="700" y="128" width="170" height="44" rx="10"/><circle cx="720" cy="150" r="3.5"/><text x="734" y="155" data-i18n="flow.out">Cited answer</text></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-hr"></div>
+
+      <article class="feat spy rv" id="email">
+        <div>
+          <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span data-i18n="email.h">E-mail analysis</span></h3>
+          <p class="sub" data-i18n="email.sub">Every message, read bottom-up and never executed.</p>
+          <p class="note" data-i18n="email.note">Received chain with origin IP, SPF/DKIM/DMARC, From vs Return-Path vs Reply-To, look-alike domains, URLs and attachments (SHA-256, magic bytes, double extensions, macros).</p>
+          <a class="pill" href="https://github.com/smyrna-pergamum/mailsonar#e-mail-forensics" data-i18n="email.cta">E-mail forensics</a>
+        </div>
+        <div class="panel" id="hopPanel">
+          <ol class="hops" id="hops">
+            <li><span class="n">3</span><span class="host">inbox.northwind.test<small>08:45:04 · ESMTPS</small></span><span class="chip">recv</span></li>
+            <li><span class="n">2</span><span class="host">mx1.northwind.test · 192.0.2.5<small>08:45:02 · ESMTPS</small></span><span class="chip">relay</span></li>
+            <li><span class="n">1</span><span class="host">unknown · 198.51.100.20<small data-i18n="email.origin">origin IP · no reverse name</small></span><span class="chip">origin</span></li>
+            <li><span class="n">⚑</span><span class="host">micr0soft-365.example.net<small data-i18n="email.lookalike">From domain · look-alike of a known brand</small></span><span class="chip">from</span></li>
+          </ol>
+          <div class="auth" id="auth"><span class="badge" data-r="fail">SPF</span><span class="badge" data-r="none">DKIM</span><span class="badge" data-r="fail">DMARC</span><span class="badge" data-r="fail">Return-Path ≠ From</span></div>
+          <span class="cap" data-i18n="cap.synthetic">synthetic BEC case · RFC 5737 IPs</span>
+        </div>
+      </article>
+
+      <article class="feat spy rv" id="correlation">
+        <div>
+          <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg><span data-i18n="corr.h">Correlation</span></h3>
+          <p class="sub" data-i18n="corr.sub">From one phishing mail to the fraud, per account.</p>
+          <p class="note" data-i18n="corr.note">30 built-in rules (MAIL-001…030), Sigma subset and IOC matching, then COR-001…004 connect the dots across log sources.</p>
+          <a class="pill" href="https://github.com/smyrna-pergamum/mailsonar#e-mail-forensics" data-i18n="corr.cta">Detection and correlation</a>
+        </div>
+        <div class="panel" id="chainPanel">
+          <div>COR-004 · elif.kaya@northwind.test</div>
+          <div class="chain" id="chain">
+            <span class="bar-fill" id="chainFill"></span>
+            <div class="step"><i>1</i><b data-i18n="corr.s1">Phishing received</b><span>08:45</span></div>
+            <div class="step"><i>2</i><b data-i18n="corr.s2">Suspicious sign-in</b><span>09:02</span></div>
+            <div class="step"><i>3</i><b data-i18n="corr.s3">Rule + forwarding</b><span>09:06</span></div>
+            <div class="step"><i>4</i><b data-i18n="corr.s4">Payment change</b><span>09:30</span></div>
+          </div>
+          <div class="verdict" id="verdict" data-i18n="corr.verdict">kill chain complete within 24 h → critical finding</div>
+          <span class="cap" data-i18n="cap.synthetic">synthetic BEC case · RFC 5737 IPs</span>
+        </div>
+      </article>
+
+      <article class="feat spy rv" id="large">
+        <div>
+          <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg><span data-i18n="large.h">Large investigations</span></h3>
+          <p class="sub" data-i18n="large.sub">Millions of events, streamed to disk and resumable.</p>
+          <p class="note" data-i18n="large.note">A per-case SQLite store, adaptive batches with a checkpoint each, and correlation across every batch and file afterwards.</p>
+          <a class="pill" href="https://github.com/smyrna-pergamum/mailsonar#large-investigations-millions-of-events" data-i18n="large.cta">Benchmarks</a>
+        </div>
+        <div class="panel">
+          <div class="ingest">
+            <div class="dots" id="dots" aria-hidden="true"></div>
+            <div class="readout">
+              <div><span data-i18n="large.r1">batch size</span><b>2,000–20,000</b></div>
+              <div><span data-i18n="large.r2">workers</span><b>1–4</b></div>
+              <div><span data-i18n="large.r3">checkpoint</span><b data-i18n="large.v3">every batch</b></div>
+              <div><span data-i18n="large.r4">duplicates</span><b data-i18n="large.v4">stored once</b></div>
+              <div><span data-i18n="large.r5">progress</span><b id="batchNo">batch 0</b></div>
+            </div>
+          </div>
+          <span class="cap" data-i18n="cap.illustration">illustration</span>
+        </div>
+      </article>
+
+      <article class="feat spy rv" id="local-ai">
+        <div>
+          <h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><span data-i18n="ai.h">Local AI</span></h3>
+          <p class="sub" data-i18n="ai.sub">Finds the models already on your PC.</p>
+          <p class="note" data-i18n="ai.note">Probes loopback servers and scans for GGUF files, self-tests chat, speed and tool calling, or downloads a recommended Hugging Face model. Remote providers need a per-run confirmation and get pseudonymised data.</p>
+          <a class="pill" href="https://github.com/smyrna-pergamum/mailsonar#local-ai" data-i18n="ai.cta">AI privacy model</a>
+        </div>
+        <div class="panel">
+          <div class="roller"><span class="key">"provider":</span><div class="roll"><ul id="roll"></ul></div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SONAR DEPTH ============ -->
+<div class="echo-line" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20H470l8-3 6 8 7-17 7 26 6-21 6 12 5-5h10l6 4 5-9 6 6H1200"/></svg></div>
+<section class="depth" id="depth" aria-labelledby="depth-h">
+  <div class="wrap depth-grid">
+    <div class="rv">
+      <p class="kicker" data-i18n="depth.kicker">Sonar · depth sounding</p>
+      <h2 id="depth-h" data-i18n="depth.title">Every layer beneath the subject line.</h2>
+      <p class="lead" data-i18n="depth.lead">The synthetic BEC case, sounded layer by layer. Each echo is a finding MailSonar reports, from the subject line down to the account.</p>
+      <button class="pill solid lg" id="pingBtn" type="button" data-i18n="depth.btn">Send ping <span class="arr">↓</span></button>
+      <ol class="echoes" id="echoes" aria-live="polite"></ol>
+    </div>
+    <div class="sounder rv" id="sounder" role="img" aria-label="Sonar depth chart: a ping travels down through the layers of an e-mail and returns echoes at each suspicious finding">
+      <div class="beam" id="beam"></div>
+      <div class="layers" id="layers"></div>
+      <div class="scale" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+<div class="echo-line flip" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 20H640l6-5 6 10 7-22 7 30 6-18 5 9 5-4h12l5 3 5-7 6 4H1200"/></svg></div>
+
+<!-- ============ SCREENS ============ -->
+<section class="screens" id="screens" aria-labelledby="screens-h">
+  <div class="wrap center rv">
+    <p class="kicker" data-i18n="screens.kicker">Screens</p>
+    <h2 id="screens-h" data-i18n="screens.title">Built for the analyst's desk</h2>
+    <p class="lead" data-i18n="screens.lead">From the start page to the relationship graph: one window, three steps — evidence, AI model, investigate.</p>
+  </div>
+  <div class="marquee" id="marquee"></div>
+  <p class="fine" data-i18n="screens.fine">Screenshots show the synthetic sample case in the browser preview.</p>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="cta" id="download" aria-labelledby="dl-h">
+  <div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i></div>
+  <div class="wrap rv">
+    <h2 id="dl-h" data-i18n="dl.title">Open your first case<br>in five minutes.</h2>
+    <p class="lead" data-i18n="dl.lead">Install, choose <b>Load sample BEC case</b>, and follow the kill chain. The AI model is optional.</p>
+    <div class="os">
+      <a class="pill solid lg" id="dlMain" href="https://github.com/smyrna-pergamum/mailsonar/releases/download/v1.3.0/MailSonar_1.3.0_x64-setup.exe">Windows <small>.exe</small></a>
+      <a class="pill lg" href="https://github.com/smyrna-pergamum/mailsonar/releases/download/v1.3.0/MailSonar_1.3.0_amd64.AppImage">Linux <small>AppImage</small></a>
+      <a class="pill lg" href="https://github.com/smyrna-pergamum/mailsonar/releases/download/v1.3.0/MailSonar_1.3.0_aarch64.dmg">macOS <small>Apple Silicon</small></a>
+      <a class="pill lg" href="https://github.com/smyrna-pergamum/mailsonar/releases/download/v1.3.0/MailSonar_1.3.0_x64.dmg">macOS <small>Intel</small></a>
+    </div>
+    <p class="fine" data-i18n="dl.fine">v1.3.0 · also MSI, .deb and .rpm on the releases page. Builds are not code-signed: on Windows choose “More info → Run anyway”; on macOS run <code>xattr -dr com.apple.quarantine /Applications/MailSonar.app</code> once.</p>
+    <div class="links">
+      <a href="https://github.com/smyrna-pergamum/mailsonar/releases" data-i18n="dl.l1">All releases</a>
+      <a href="https://github.com/smyrna-pergamum/mailsonar/blob/main/CHANGELOG.md" data-i18n="dl.l2">Changelog</a>
+      <a href="https://github.com/smyrna-pergamum/mailsonar/blob/main/TEST-RESULTS.md" data-i18n="dl.l3">Test results</a>
+      <a href="https://github.com/smyrna-pergamum/mailsonar/blob/main/SECURITY-AUDIT.md" data-i18n="dl.l4">Security audit</a>
+      <a href="https://github.com/smyrna-pergamum/mailsonar#build-from-source" data-i18n="dl.l5">Build from source</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <h2 id="faq-h" class="rv" data-i18n="faq.title">Frequently asked questions</h2>
+    <div class="rv">
+      <details open><summary data-i18n="faq.q1">Does MailSonar send my evidence anywhere?</summary>
+        <p data-i18n="faq.a1">No. Parsing, detection and correlation run on your PC. Local AI providers keep everything on the device. A remote provider needs a per-run confirmation naming the host; it receives <code>entity-N</code> aliases instead of senders, recipients, IPs and message IDs, and no raw records. That is pseudonymisation, not anonymisation.</p></details>
+      <details><summary data-i18n="faq.q2">Do I need an AI model?</summary>
+        <p data-i18n="faq.a2">No. All rules, correlation, the Received-chain analysis and the reports work without AI. HELM is an extra that answers questions with evidence IDs; its output is unverified and needs analyst review.</p></details>
+      <details><summary data-i18n="faq.q3">Which files can I import?</summary>
+        <p data-i18n="faq.a3">EML, MBOX, MSG, CSV, JSON, JSONL, XML, TXT, LOG, EVTX, XLSX, ZIP and GZIP. Sources are fingerprinted automatically, e.g. Microsoft 365 audit log, Exchange message trace, Entra ID sign-ins, Google Workspace, Postfix, Exim, Proofpoint or Mimecast.</p></details>
+      <details><summary data-i18n="faq.q4">How large can a case be?</summary>
+        <p data-i18n="faq.a4">The in-memory workspace holds up to 100,000 records and 64 MiB per file. Larger evidence goes to a Large investigation: a SQLite store on disk, benchmarked from 1 thousand to 1 million events.</p></details>
+      <details><summary data-i18n="faq.q5">Is it a validated forensic product?</summary>
+        <p data-i18n="faq.a5">Not yet. Source builds and all tests pass on Windows; Linux and macOS builds come from CI and have not been tested by hand. The evidence vault is SHA-256 verified and hash-chained but not encrypted or externally anchored.</p></details>
+      <details><summary data-i18n="faq.q6">Why does my system warn about the installer?</summary>
+        <p data-i18n="faq.a6">The builds are not code-signed yet. The download section above shows the one-time step for Windows and macOS. You can also build from source with Rust, Node.js 22 and Tauri 2.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><img src="images/mailsonar-mark.svg" alt="">mailsonar</a>
+        <p data-i18n="foot.about">Local-first e-mail forensics and incident response for phishing, BEC, account takeover and data exfiltration.</p>
+      </div>
+      <div><h4 data-i18n="foot.h1">Product</h4><ul>
+        <li><a href="#helm" data-i18n="sub.helm">HELM agent</a></li><li><a href="#email" data-i18n="sub.email">E-mail analysis</a></li>
+        <li><a href="#large" data-i18n="sub.large">Large investigations</a></li><li><a href="#local-ai" data-i18n="sub.ai">Local AI</a></li></ul></div>
+      <div><h4 data-i18n="foot.h2">Project</h4><ul>
+        <li><a href="https://github.com/smyrna-pergamum/mailsonar">GitHub</a></li>
+        <li><a href="https://github.com/smyrna-pergamum/mailsonar/releases" data-i18n="dl.l1">All releases</a></li>
+        <li><a href="https://github.com/smyrna-pergamum/mailsonar/blob/main/ROADMAP.md">Roadmap</a></li>
+        <li><a href="https://github.com/smyrna-pergamum/mailsonar/blob/main/CONTRIBUTING.md" data-i18n="foot.contrib">Contributing</a></li></ul></div>
+      <div><h4 data-i18n="foot.h3">Quality</h4><ul>
+        <li><a href="https://github.com/smyrna-pergamum/mailsonar/blob/main/TEST-RESULTS.md" data-i18n="dl.l3">Test results</a></li>
+        <li><a href="https://github.com/smyrna-pergamum/mailsonar/blob/main/SECURITY-AUDIT.md" data-i18n="dl.l4">Security audit</a></li>
+        <li><a href="https://github.com/smyrna-pergamum/mailsonar/blob/main/AI-EVALUATION.md" data-i18n="foot.ai">AI evaluation</a></li>
+        <li><a href="https://github.com/smyrna-pergamum/mailsonar/blob/main/PERFORMANCE-BENCHMARKS.md" data-i18n="foot.perf">Benchmarks</a></li></ul></div>
+    </div>
+    <div class="sig"><span>MailSonar 1.3.0 · MIT</span><span data-i18n="foot.sig">Not independently validated as a forensic product. Demo data is synthetic.</span></div>
+  </div>
+</footer>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/sound.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
